@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: voting-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: voting-frontend
+  template:
+    metadata:
+      labels:
+        app: voting-frontend
+    spec:
+      containers:
+        - name: voting-frontend
+          image: voting-frontend:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80

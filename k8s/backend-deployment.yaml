@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: voting-backend
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: voting-backend
+
+  template:
+    metadata:
+      labels:
+        app: voting-backend
+
+    spec:
+      containers:
+        - name: voting-backend
+          image: voting-backend:2.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8000
+
+           env:
+              - name: DATABASE_URL
+                valueFrom:
+                   secretKeyRef:
+                      name: postgres-secret
+                      key: DATABASE_URL
+
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
